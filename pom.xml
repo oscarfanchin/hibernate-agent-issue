@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.1.0</version>
+		<relativePath />
+	</parent>
+
+	<groupId>com.example</groupId>
+	<artifactId>hibernate-agent-issue</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>hibernate-agent-issue</name>
+
+	<properties>
+		<java.version>17</java.version>
+		<!-- The two versions below belong to the same configuration: switching only one of them
+			 fails the context for an unrelated reason. See the counter-check in README.md. -->
+		<hibernate.version>8.1.0-SNAPSHOT</hibernate.version>
+		<jakarta-persistence.version>4.0.0-SNAPSHOT</jakarta-persistence.version>
+
+		<!-- Also reproduces with:
+		<hibernate.version>8.0.0-SNAPSHOT</hibernate.version>
+		<jakarta-persistence.version>4.0.0-M6</jakarta-persistence.version>
+		-->
+
+		<!-- Passes with:
+		<hibernate.version>7.4.5.Final</hibernate.version>
+		-->
+
+		<spring-framework.version>7.1.0-SNAPSHOT</spring-framework.version>
+	</properties>
+
+	<repositories>
+		<repository>
+			<id>sonatype-central</id>
+			<url>https://central.sonatype.com/repository/maven-snapshots</url>
+			<releases>
+				<enabled>false</enabled>
+			</releases>
+		</repository>
+		<repository>
+			<id>spring-milestone</id>
+			<url>https://repo.spring.io/milestone</url>
+		</repository>
+		<repository>
+			<id>spring-snapshot</id>
+			<url>https://repo.spring.io/snapshot</url>
+			<releases>
+				<enabled>false</enabled>
+			</releases>
+		</repository>
+	</repositories>
+
+	<dependencies>
+		<!-- Pinned so the Hibernate 7 counter-check runs on the same ByteBuddy as Hibernate 8,
+			 which rules out the ByteBuddy version as the cause. -->
+		<dependency>
+			<groupId>net.bytebuddy</groupId>
+			<artifactId>byte-buddy</artifactId>
+			<version>1.18.11</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.hibernate.orm</groupId>
+			<artifactId>hibernate-core</artifactId>
+			<version>${hibernate.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<version>2.2.224</version>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-instrument</artifactId>
+			<version>${spring-framework.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<argLine>-javaagent:${settings.localRepository}/org/springframework/spring-instrument/${spring-framework.version}/spring-instrument-${spring-framework.version}.jar</argLine>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>
