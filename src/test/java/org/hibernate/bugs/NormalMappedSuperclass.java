@@ -1,4 +1,4 @@
-package com.example.hibernate_issue;
+package org.hibernate.bugs;
 
 import jakarta.persistence.MappedSuperclass;
 

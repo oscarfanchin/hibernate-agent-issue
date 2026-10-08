@@ -1,8 +1,7 @@
-package com.example.hibernate_issue;
+package org.hibernate.bugs;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-
 
 /**
  * On Beta1 and older snapshots, the test fails as soon as GenericMappedSuperclass is part of the
