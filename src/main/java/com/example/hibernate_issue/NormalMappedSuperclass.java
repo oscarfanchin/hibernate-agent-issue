@@ -5,5 +5,5 @@ import jakarta.persistence.MappedSuperclass;
 @MappedSuperclass
 public abstract class NormalMappedSuperclass {
 
-	String value;
+	String payload;
 }

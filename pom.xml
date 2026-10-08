@@ -20,8 +20,8 @@
 		<java.version>17</java.version>
 		<!-- The two versions below belong to the same configuration: switching only one of them
 			 fails the context for an unrelated reason. See the counter-check in README.md. -->
-		<hibernate.version>8.1.0-SNAPSHOT</hibernate.version>
-		<jakarta-persistence.version>4.0.0-SNAPSHOT</jakarta-persistence.version>
+		<hibernate.version>8.0.0.Beta3</hibernate.version>
+		<jakarta-persistence.version>4.0.0-M7</jakarta-persistence.version>
 
 		<!-- Also reproduces with:
 		<hibernate.version>8.0.0-SNAPSHOT</hibernate.version>
